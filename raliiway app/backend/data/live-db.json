@@ -1,0 +1,149 @@
+{
+  "crossings": [
+    {
+      "id": "gj-bardoli-mandvi",
+      "name": "Bardoli - Mandvi Road Gate",
+      "city": "Bardoli",
+      "state": "Gujarat",
+      "zone": "Western Railway",
+      "route": "Bardoli to Mandvi",
+      "sourceType": "history-api",
+      "status": "open",
+      "note": "Estimate comes from past gate timings recorded around Bardoli station."
+    },
+    {
+      "id": "mh-kalyan-shahad",
+      "name": "Kalyan - Shahad Level Crossing",
+      "city": "Kalyan",
+      "state": "Maharashtra",
+      "zone": "Central Railway",
+      "route": "Kalyan East connector road",
+      "sourceType": "history-api",
+      "status": "open",
+      "note": "Estimate is based on old suburban train closure timings."
+    },
+    {
+      "id": "up-lucknow-mohanlalganj",
+      "name": "Lucknow - Mohanlalganj Gate",
+      "city": "Lucknow",
+      "state": "Uttar Pradesh",
+      "zone": "Northern Railway",
+      "route": "Lucknow to Mohanlalganj",
+      "sourceType": "history-api",
+      "status": "open",
+      "note": "Estimate uses recorded closure times from earlier runs."
+    }
+  ],
+  "observations": [
+    {
+      "crossingId": "gj-bardoli-mandvi",
+      "trainNumber": "19007",
+      "stationName": "Bardoli",
+      "stationCode": "BIY",
+      "observedDate": "2026-03-19",
+      "stationSeenAt": "07:42",
+      "gateClosedAt": "07:45",
+      "gateOpenedAt": "07:50"
+    },
+    {
+      "crossingId": "gj-bardoli-mandvi",
+      "trainNumber": "69145",
+      "stationName": "Bardoli",
+      "stationCode": "BIY",
+      "observedDate": "2026-03-20",
+      "stationSeenAt": "09:12",
+      "gateClosedAt": "09:15",
+      "gateOpenedAt": "09:20"
+    },
+    {
+      "crossingId": "gj-bardoli-mandvi",
+      "trainNumber": "12935",
+      "stationName": "Bardoli",
+      "stationCode": "BIY",
+      "observedDate": "2026-03-21",
+      "stationSeenAt": "12:02",
+      "gateClosedAt": "12:05",
+      "gateOpenedAt": "12:10"
+    },
+    {
+      "crossingId": "gj-bardoli-mandvi",
+      "trainNumber": "69149",
+      "stationName": "Bardoli",
+      "stationCode": "BIY",
+      "observedDate": "2026-03-22",
+      "stationSeenAt": "18:12",
+      "gateClosedAt": "18:15",
+      "gateOpenedAt": "18:21"
+    },
+    {
+      "crossingId": "gj-bardoli-mandvi",
+      "trainNumber": "59076",
+      "stationName": "Bardoli",
+      "stationCode": "BIY",
+      "observedDate": "2026-03-23",
+      "stationSeenAt": "21:27",
+      "gateClosedAt": "21:30",
+      "gateOpenedAt": "21:35"
+    },
+    {
+      "crossingId": "mh-kalyan-shahad",
+      "trainNumber": "11019",
+      "stationName": "Kalyan Jn",
+      "stationCode": "KYN",
+      "observedDate": "2026-03-19",
+      "stationSeenAt": "07:09",
+      "gateClosedAt": "07:12",
+      "gateOpenedAt": "07:18"
+    },
+    {
+      "crossingId": "mh-kalyan-shahad",
+      "trainNumber": "12123",
+      "stationName": "Kalyan Jn",
+      "stationCode": "KYN",
+      "observedDate": "2026-03-20",
+      "stationSeenAt": "11:21",
+      "gateClosedAt": "11:24",
+      "gateOpenedAt": "11:31"
+    },
+    {
+      "crossingId": "mh-kalyan-shahad",
+      "trainNumber": "11013",
+      "stationName": "Kalyan Jn",
+      "stationCode": "KYN",
+      "observedDate": "2026-03-21",
+      "stationSeenAt": "19:02",
+      "gateClosedAt": "19:05",
+      "gateOpenedAt": "19:13"
+    },
+    {
+      "crossingId": "up-lucknow-mohanlalganj",
+      "trainNumber": "14210",
+      "stationName": "Lucknow",
+      "stationCode": "LKO",
+      "observedDate": "2026-03-19",
+      "stationSeenAt": "06:54",
+      "gateClosedAt": "06:58",
+      "gateOpenedAt": "07:03"
+    },
+    {
+      "crossingId": "up-lucknow-mohanlalganj",
+      "trainNumber": "15007",
+      "stationName": "Lucknow",
+      "stationCode": "LKO",
+      "observedDate": "2026-03-20",
+      "stationSeenAt": "12:14",
+      "gateClosedAt": "12:18",
+      "gateOpenedAt": "12:25"
+    },
+    {
+      "crossingId": "up-lucknow-mohanlalganj",
+      "trainNumber": "14266",
+      "stationName": "Lucknow",
+      "stationCode": "LKO",
+      "observedDate": "2026-03-21",
+      "stationSeenAt": "17:40",
+      "gateClosedAt": "17:44",
+      "gateOpenedAt": "17:51"
+    }
+  ]
+}

@@ -1,0 +1,95 @@
+AWSTemplateFormatVersion: "2010-09-09"
+Transform: AWS::Serverless-2016-10-31
+Description: RailiiWay India history-based railway crossing predictor
+
+Parameters:
+  AllowedOrigin:
+    Type: String
+    Default: "*"
+    Description: Frontend URL allowed to call the API. Use * for testing only.
+
+Globals:
+  Function:
+    Runtime: nodejs20.x
+    Timeout: 30
+    MemorySize: 512
+
+Resources:
+  RailiiWayHttpApi:
+    Type: AWS::Serverless::HttpApi
+    Properties:
+      CorsConfiguration:
+        AllowMethods:
+          - GET
+          - POST
+          - OPTIONS
+        AllowHeaders:
+          - Content-Type
+        AllowOrigins:
+          - !Ref AllowedOrigin
+
+  CrossingsTable:
+    Type: AWS::DynamoDB::Table
+    Properties:
+      BillingMode: PAY_PER_REQUEST
+      AttributeDefinitions:
+        - AttributeName: crossingId
+          AttributeType: S
+      KeySchema:
+        - AttributeName: crossingId
+          KeyType: HASH
+
+  RailiiWayApiFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      CodeUri: ../backend
+      Handler: lambda/api.handler
+      Environment:
+        Variables:
+          ALLOWED_ORIGIN: !Ref AllowedOrigin
+          CROSSINGS_TABLE: !Ref CrossingsTable
+      Events:
+        LiveCrossings:
+          Type: HttpApi
+          Properties:
+            ApiId: !Ref RailiiWayHttpApi
+            Path: /api/live-crossings
+            Method: GET
+        CrossingStatus:
+          Type: HttpApi
+          Properties:
+            ApiId: !Ref RailiiWayHttpApi
+            Path: /api/crossing-status
+            Method: GET
+        CrossingHistory:
+          Type: HttpApi
+          Properties:
+            ApiId: !Ref RailiiWayHttpApi
+            Path: /api/crossing-history
+            Method: GET
+        Suggest:
+          Type: HttpApi
+          Properties:
+            ApiId: !Ref RailiiWayHttpApi
+            Path: /api/suggest
+            Method: GET
+        Geocode:
+          Type: HttpApi
+          Properties:
+            ApiId: !Ref RailiiWayHttpApi
+            Path: /api/geocode
+            Method: GET
+        CrossingsNear:
+          Type: HttpApi
+          Properties:
+            ApiId: !Ref RailiiWayHttpApi
+            Path: /api/crossings-near
+            Method: GET
+
+Outputs:
+  HttpApiUrl:
+    Description: Base URL for the RailiiWay API
+    Value: !Sub "https://${RailiiWayHttpApi}.execute-api.${AWS::Region}.amazonaws.com"
+  CrossingsTableName:
+    Description: DynamoDB table created for future live writes
+    Value: !Ref CrossingsTable

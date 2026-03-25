@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>RailiiWay India</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="page-shell">
+      <header class="hero">
+        <p class="eyebrow">Simple railway crossing app</p>
+        <h1>See if the gate is open right now.</h1>
+        <p class="hero-text">
+          Type your place name, press the button, and read the big status card.
+          This design is made to be easy for older people and first-time users.
+        </p>
+      </header>
+
+      <main class="main-layout">
+        <section class="panel action-panel">
+          <label class="big-label" for="search-input">Place or crossing name</label>
+          <input
+            id="search-input"
+            type="search"
+            placeholder="Example: Bardoli, BDHL, or 12951"
+            autocomplete="off"
+          />
+
+          <div id="suggestion-list" class="suggestion-list hidden"></div>
+
+          <div id="train-helper" class="train-helper hidden">
+            <span class="strip-label">Selected train</span>
+            <strong id="train-helper-name">Train</strong>
+            <p id="train-helper-route">Route</p>
+            <div class="button-row compact-row">
+              <button class="secondary-button" id="use-train-from-btn">Use departure station</button>
+              <button class="secondary-button" id="use-train-to-btn">Use arrival station</button>
+            </div>
+          </div>
+
+          <div class="button-row">
+            <button class="primary-button" id="load-online-btn">Find crossing</button>
+            <button class="secondary-button" id="reset-btn">Show saved list</button>
+          </div>
+
+          <div class="info-strip">
+            <div>
+              <span class="strip-label">Current time</span>
+              <strong id="current-time">--:--</strong>
+            </div>
+            <div>
+              <span class="strip-label">Selected place</span>
+              <strong id="selected-place">Bardoli</strong>
+            </div>
+          </div>
+
+          <p class="helper-text" id="online-status">
+            Ready. Try Bardoli to see a simple live-style message.
+          </p>
+        </section>
+
+        <section class="panel status-panel">
+          <p class="small-heading">Current crossing</p>
+          <h2 id="detail-name">Bardoli - Mandvi Road Gate</h2>
+          <p class="location-line" id="detail-route">Bardoli to Mandvi</p>
+
+          <div class="status-hero" id="status-hero">
+            <span class="status-badge open" id="detail-status">OPEN</span>
+            <h3 id="status-headline">Open right now</h3>
+            <p id="status-message">Checking the next change...</p>
+            <p id="estimate-meta" class="estimate-meta">Loading API estimate...</p>
+          </div>
+
+          <div class="simple-grid">
+            <div class="simple-card">
+              <span class="strip-label">Next change</span>
+              <strong id="detail-next-change">--</strong>
+            </div>
+            <div class="simple-card">
+              <span class="strip-label">Status source</span>
+              <strong id="detail-source">Manual update</strong>
+            </div>
+          </div>
+
+          <div class="note-box">
+            <span class="strip-label">Travel note</span>
+            <p id="detail-note">
+              Useful for village and market traffic going toward Mandvi.
+            </p>
+          </div>
+        </section>
+
+        <section class="panel list-panel">
+          <div class="section-title-row">
+            <div>
+              <p class="small-heading">Crossing list</p>
+              <h2 id="results-title">Easy pick list</h2>
+            </div>
+            <span class="result-count" id="results-count">0 crossings</span>
+          </div>
+
+          <div id="crossing-list" class="crossing-list"></div>
+        </section>
+
+        <section class="panel schedule-panel">
+          <p class="small-heading">Today timing</p>
+          <h2>Simple closure times</h2>
+          <div id="detail-schedule" class="schedule-list"></div>
+        </section>
+
+        <details class="advanced-panel">
+          <summary>Advanced options</summary>
+
+          <div class="advanced-grid">
+            <label>
+              State
+              <select id="state-filter">
+                <option value="all">All states</option>
+              </select>
+            </label>
+
+            <label>
+              Status
+              <select id="status-filter">
+                <option value="all">All statuses</option>
+                <option value="open">Open now</option>
+                <option value="closed">Closed now</option>
+                <option value="unknown">Unknown status</option>
+              </select>
+            </label>
+
+            <label>
+              Data source
+              <select id="source-filter">
+                <option value="all">All sources</option>
+                <option value="manual">Manual updates</option>
+                <option value="sensor">Sensor verified</option>
+                <option value="schedule">Schedule estimate</option>
+                <option value="osm">OpenStreetMap live lookup</option>
+              </select>
+            </label>
+          </div>
+
+          <div class="admin-box">
+            <h3>Operator update</h3>
+
+            <label>
+              Crossing
+              <select id="admin-crossing"></select>
+            </label>
+
+            <label>
+              New status
+              <select id="admin-status">
+                <option value="open">Open</option>
+                <option value="closed">Closed</option>
+              </select>
+            </label>
+
+            <label>
+              Source
+              <select id="admin-source">
+                <option value="manual">Manual operator</option>
+                <option value="sensor">Sensor verified</option>
+                <option value="schedule">Schedule estimate</option>
+              </select>
+            </label>
+
+            <label>
+              Note
+              <input id="admin-note" type="text" placeholder="Example: Closed for train" />
+            </label>
+
+            <button class="primary-button" id="apply-update-btn">Save update</button>
+          </div>
+        </details>
+      </main>
+
+      <footer class="app-footer">
+        OpenStreetMap is used for place and crossing lookup. Live open or closed gate status still needs operator or sensor data.
+      </footer>
+    </div>
+
+    <script src="./config.js"></script>
+    <script type="module" src="./app.js"></script>
+  </body>
+</html>
